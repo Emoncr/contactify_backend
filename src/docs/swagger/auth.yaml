@@ -1,0 +1,58 @@
+/auth/google:
+  get:
+    summary: Redirect to Google Login
+    description: Redirects the user to the Google OAuth2 consent screen.
+    tags: [Auth]
+    responses:
+      302:
+        description: Redirect to Google
+
+/auth/google/callback:
+  get:
+    summary: Google OAuth Callback
+    description: Handles the redirect from Google, verifies the code, and sets auth cookies.
+    tags: [Auth]
+    parameters:
+      - in: query
+        name: code
+        required: true
+        schema:
+          type: string
+    responses:
+      302:
+        description: Redirects to frontend dashboard on success
+
+/auth/refresh:
+  post:
+    summary: Refresh Access Token
+    description: Uses the refresh token cookie to issue a new access token.
+    tags: [Auth]
+    responses:
+      200:
+        description: New tokens issued
+      401:
+        description: Invalid or missing refresh token
+
+/auth/me:
+  get:
+    summary: Get Current User
+    description: Returns the profile of the currently logged-in user.
+    tags: [Auth]
+    security:
+      - cookieAuth: []
+    responses:
+      200:
+        description: User profile data
+      401:
+        description: Not authorized
+
+/auth/logout:
+  post:
+    summary: Logout User
+    description: Clears authentication cookies and invalidates the session.
+    tags: [Auth]
+    security:
+      - cookieAuth: []
+    responses:
+      200:
+        description: Successfully logged out

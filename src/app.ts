@@ -1,11 +1,15 @@
 import express, { Application } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import swaggerUi from 'swagger-ui-express';
 import 'source-map-support/register';
 import { env } from './config/env';
+import { swaggerSpec } from './config/swagger';
 import { requestLogger } from './middlewares/logger.middleware';
 import { globalLimiter } from './middlewares/rateLimit.middleware';
 import { notFound, errorHandler } from './middlewares/error.middleware';
+import authRoutes from './routes/auth.routes';
 
 const app: Application = express();
 
@@ -23,6 +27,10 @@ app.use(globalLimiter);
 // Body parser
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
+// Swagger Documentation
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Health check endpoint (Step 18)
 app.get('/health', (_req, res) => {
@@ -32,6 +40,9 @@ app.get('/health', (_req, res) => {
     uptime: process.uptime(),
   });
 });
+
+// Auth Routes (Google OAuth, Me, Logout, Refresh)
+app.use('/auth', authRoutes);
 
 // Error handling (Steps 10 & 11)
 app.use(notFound);
