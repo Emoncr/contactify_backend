@@ -10,8 +10,8 @@ export const protect = (req: Request, res: Response, next: NextFunction) => {
   const token = req.cookies.accessToken;
 
   if (!token) {
-    res.status(401).json({ 
-      message: 'Not authorized, please log in' 
+    res.status(401).json({
+      message: 'Not authorized, please log in',
     });
     return;
   }
@@ -19,14 +19,14 @@ export const protect = (req: Request, res: Response, next: NextFunction) => {
   try {
     // Verify token using the access secret
     const decoded = jwt.verify(token, env.JWT_ACCESS_SECRET);
-    
+
     // Attach decoded user info to request object for use in controllers
     req.user = decoded as { userId: string; role: string };
-    
+
     next();
   } catch (error) {
-    res.status(401).json({ 
-      message: 'Not authorized, token expired or invalid' 
+    res.status(401).json({
+      message: 'Not authorized, token expired or invalid',
     });
     return;
   }

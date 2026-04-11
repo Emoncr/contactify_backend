@@ -49,8 +49,11 @@ export const errorHandler = async (
 /**
  * Middleware for handling 404 (Not Found) routes.
  */
-export const notFound = (req: Request, res: Response, next: NextFunction) => {
+export const notFound = (req: Request, res: Response, _next: NextFunction) => {
   const error = new Error(`Not Found - ${req.originalUrl}`);
-  res.status(404);
-  next(error);
+  res.status(404).json({
+    success: false,
+    message: error.message,
+    stack: env.NODE_ENV === 'development' ? error.stack : undefined,
+  });
 };

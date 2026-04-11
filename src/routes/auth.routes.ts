@@ -1,18 +1,18 @@
 import { Router } from 'express';
-import { AuthController } from '../controllers/auth.controller';
+import * as authController from '../controllers/auth.controller';
 import { protect } from '../middlewares/auth.middleware';
 
 const router = Router();
 
 // Public routes for Google OAuth
-router.get('/google', AuthController.googleLogin);
-router.get('/google/callback', AuthController.googleCallback);
+router.get('/google', authController.googleLogin);
+router.get('/google/callback', authController.googleCallback);
 
 // Token refresh route
-router.post('/refresh', AuthController.refresh);
+router.post('/refresh', authController.refresh);
 
 // Protected routes
-router.get('/me', protect, AuthController.getMe);
-router.post('/logout', protect, AuthController.logout);
+router.get('/me', protect, authController.getMe);
+router.post('/logout', protect, authController.logout);
 
 export default router;

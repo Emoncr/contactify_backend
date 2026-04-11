@@ -49,7 +49,7 @@ const userSchema = new Schema<IUser>(
   },
   {
     timestamps: true, // Automatically manages createdAt and updatedAt
-  }
+  },
 );
 
 // Indexing email for faster lookups since it's used in every auth check
