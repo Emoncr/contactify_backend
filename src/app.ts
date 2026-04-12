@@ -11,6 +11,7 @@ import { requestLogger } from './middlewares/logger.middleware';
 import { globalLimiter } from './middlewares/rateLimit.middleware';
 import { notFound, errorHandler } from './middlewares/error.middleware';
 import authRoutes from './routes/auth.routes';
+import formRoutes from './routes/form.routes';
 
 const app: Application = express();
 
@@ -50,6 +51,9 @@ app.get('/health', (_req, res) => {
 
 // Auth Routes (Google OAuth, Me, Logout, Refresh)
 app.use('/auth', authRoutes);
+
+// Form Routes
+app.use('/forms', formRoutes);
 
 // Error handling (Steps 10 & 11)
 app.use(notFound);

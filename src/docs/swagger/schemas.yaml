@@ -24,3 +24,61 @@ components:
         updatedAt:
           type: string
           format: date-time
+    
+    CustomField:
+      type: object
+      required:
+        - fieldType
+        - fieldName
+        - label
+      properties:
+        fieldType:
+          type: string
+        fieldName:
+          type: string
+        required:
+          type: boolean
+        label:
+          type: string
+        placeholder:
+          type: string
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              value:
+                type: string
+
+    Form:
+      type: object
+      required:
+        - businessType
+        - websiteType
+        - websiteDomain
+        - formType
+      properties:
+        _id:
+          type: string
+        userId:
+          type: string
+        businessType:
+          type: string
+        websiteType:
+          type: string
+        websiteDomain:
+          type: string
+        formType:
+          type: string
+        customFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomField'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
